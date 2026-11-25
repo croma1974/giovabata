@@ -191,23 +191,35 @@ input[type=range]{flex:1;accent-color:#ff5a1f;height:30px}
   .cb.play .c{width:58px;height:58px;font-size:30px}
   .w-top{padding-top:8px}
 }
+/* PARTY TIME (Natale): neve dietro le scritte, lucine lungo i bordi, cappellino sul logo */
+.w-snow,.w-lights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.w-snow{z-index:1}
+.w-lights{z-index:3;overflow:visible}
+#s-workout.xmas .w-snow,#s-workout.xmas .w-lights{display:block}
+.w-lights path{fill:none;stroke:#1d261d;stroke-width:1.6;opacity:.7}
+.w-lights .lb{animation:twinkle 1.6s ease-in-out infinite}
+.w-lights .k1{animation-delay:-.4s}.w-lights .k2{animation-delay:-.8s}.w-lights .k3{animation-delay:-1.2s}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+#s-workout.paused .w-lights .lb{animation-play-state:paused}
+#s-workout.xmas .w-top{padding-top:24px}
+#s-workout.xmas .w-main{padding-left:26px;padding-right:26px}
+#s-workout.xmas .w-ctrl{padding-bottom:28px}
+.w-logo svg{overflow:visible}
+.xhat{display:none}
+#s-workout.xmas .xhat{display:inline}
+@media (max-height:500px){
+  #s-workout.xmas .w-top{padding-top:18px}
+  #s-workout.xmas .w-ctrl{padding-bottom:20px}
+}
+.xtry{flex:1 1 0;min-width:0;font-size:15px;padding:0 12px;line-height:1.2}
 #s-workout.paused .w-phase{animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.3}}
-.w-count{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;padding-bottom:10vh}
-#s-workout.counting .w-count{display:flex}
-.cring{position:relative;width:min(60vh,86vw);height:min(60vh,86vw);width:min(60dvh,86vw);height:min(60dvh,86vw);display:flex;align-items:center;justify-content:center}
-.cring .ring circle{stroke-width:11}
-.cring.pulse{animation:pulse .95s ease-out both}
-@keyframes pulse{0%{transform:scale(1.12)}30%{transform:scale(1)}}
-#w-carc.sweep{animation:sweep 1s linear both}
-@keyframes sweep{from{stroke-dashoffset:0}to{stroke-dashoffset:-565.49}}
-#s-workout.paused .cring,#s-workout.paused #w-carc,#s-workout.paused #w-cnum{animation-play-state:paused}
-@media (orientation:landscape) and (max-height:500px){ .w-count{padding-bottom:6vh} }
-#s-workout.counting .w-main{opacity:.1}
-#w-cnum{font-size:min(40vh,58vw);font-size:min(40dvh,58vw);font-weight:900;line-height:.8;font-variant-numeric:tabular-nums;text-shadow:0 20px 60px rgba(0,0,0,.25)}
-#w-cnum.pop{animation:pop .95s cubic-bezier(.2,.9,.3,1.25) both}
-@keyframes pop{0%{transform:scale(1.8);opacity:0}22%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(.86);opacity:.4}}
-#w-cnext{font-size:clamp(24px,9vmin,96px);font-weight:900;letter-spacing:.04em;text-transform:uppercase;margin-top:3vmin;text-align:center;padding:0 16px;max-width:100%;line-height:1.05}
+/* 3-2-1: niente sovrapposizione, il numero nell'anello "salta" a ogni secondo e l'anello si illumina */
+#w-time.cdpop{animation:cdpop .9s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes cdpop{0%{transform:scale(1.32)}35%{transform:scale(1)}}
+.ring.cdflash .trk{animation:cdflash .9s ease-out both}
+@keyframes cdflash{0%{opacity:.6}100%{opacity:.2}}
+#s-workout.paused #w-time,#s-workout.paused .ring .trk{animation-play-state:paused}
 
 /* ---------- FINE SESSIONE ---------- */
 #s-finish{background:linear-gradient(160deg,#9b30ff,#4a00e0 70%);color:#fff;overflow:hidden}
@@ -231,6 +243,29 @@ input[type=range]{flex:1;accent-color:#ff5a1f;height:30px}
 #confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 #confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+/* PARTY TIME: notte di Natale con albero, luna, slitta, neve */
+.xsky,.xtree,.fin-x{display:none}
+#s-finish.xmas{background:radial-gradient(130% 90% at 80% 6%,#2c5a9e 0%,#11264f 42%,#070e22 100%)}
+#s-finish.xmas .xsky{display:block}
+.xsky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.xmoon{position:absolute;top:5vmin;right:7vmin;width:17vmin;height:17vmin;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fffdf0,#f2dfa0 72%);box-shadow:0 0 50px 12px rgba(255,236,170,.3),0 0 140px 50px rgba(255,236,170,.1)}
+.xsleigh{position:absolute;top:7vmin;left:0;width:min(46vmin,280px);fill:#ffe7a8;stroke:#ffe7a8;animation:fly 12s linear infinite}
+@keyframes fly{0%{transform:translate(-100%,9vmin) rotate(-3deg)}50%{transform:translate(50vw,0) rotate(-7deg)}100%{transform:translate(100vw,6vmin) rotate(-2deg)}}
+.xsleigh .rn{fill:#ff3b3b;stroke:none;animation:stw 1s ease-in-out infinite}
+#xflakes b{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:stw 2.6s ease-in-out infinite}
+#xflakes i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:snowfall linear infinite}
+@keyframes stw{50%{opacity:.15}}
+@keyframes snowfall{0%{transform:translate(0,-2vh)}25%{transform:translate(2vw,25vh)}50%{transform:translate(-1vw,52vh)}75%{transform:translate(2vw,80vh)}100%{transform:translate(0,108vh)}}
+.xground{position:absolute;left:-10%;right:30%;bottom:-4vh;height:13vh;background:#e4eefc;border-radius:50% 50% 0 0/100% 100% 0 0;box-shadow:0 -4px 30px rgba(220,235,255,.3)}
+.xground+.xground{left:25%;right:-20%;bottom:-6vh;height:15vh;background:#f4f8ff}
+#s-finish.xmas .trophy{display:none}
+#s-finish.xmas .xtree{display:block;height:min(44vmin,28vh,250px);width:auto;overflow:visible;filter:drop-shadow(0 12px 30px rgba(0,0,0,.4))}
+.xtree .o,.xtree .xg{animation:stw 1.8s ease-in-out infinite}
+.xtree .xs{transform-box:fill-box;transform-origin:center;animation:starp 1.6s ease-in-out infinite}
+@keyframes starp{50%{transform:scale(1.2) rotate(8deg)}}
+#s-finish.xmas .fin-x{display:block;font-size:clamp(18px,5vmin,34px);font-weight:900;letter-spacing:.22em;padding-left:.22em;color:#ffd23a;text-shadow:0 0 18px rgba(255,210,58,.55)}
+#s-finish.xmas .btn-primary{background:#e3262f;color:#fff;box-shadow:0 14px 40px -12px rgba(227,38,47,.8)}
+#s-finish.xmas .btn-ghost{background:rgba(8,16,38,.6);border-color:rgba(255,255,255,.3)}
 
 /* ---------- MODALE / TOAST ---------- */
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
@@ -299,6 +334,11 @@ input[type=range]{flex:1;accent-color:#ff5a1f;height:30px}
       <div class="stack" id="snd-rows"></div>
       <div class="sec-title">VOLUME</div>
       <div class="vol"><svg class="i" viewBox="0 0 24 24" style="font-size:26px"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg><input type="range" id="vol" min="0" max="100" step="5"><b id="vol-v">90%</b></div>
+      <div class="sec-title">PARTY TIME</div>
+      <div class="stack">
+        <label class="tgl"><span class="lbl"><b>Party time 🎄</b><small id="party-note"></small></span><input type="checkbox" id="party"><i></i></label>
+        <div class="btn-row"><button class="btn btn-ghost xtry" id="b-jingle"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>JINGLE BELLS</button></div>
+      </div>
       <div class="sec-title">MUSICA</div>
       <label class="tgl"><span class="lbl"><b>Musica in sottofondo</b><small id="mix-note"></small></span><input type="checkbox" id="mix"><i></i></label>
       <div class="sec-title">SALVATAGGIO</div>
@@ -306,7 +346,7 @@ input[type=range]{flex:1;accent-color:#ff5a1f;height:30px}
         <div class="note" id="save-note"></div>
         <button class="btn btn-ghost" id="b-reset"><svg class="i" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>RIPRISTINA VALORI INIZIALI</button>
       </div>
-      <div class="foot">GIOVABATA · v1.2</div>
+      <div class="foot">GIOVABATA · v1.9</div>
     </div>
   </div>
 </section>
@@ -314,6 +354,7 @@ input[type=range]{flex:1;accent-color:#ff5a1f;height:30px}
 <!-- ALLENAMENTO -->
 <section class="screen" id="s-workout" data-phase="prep">
   <div class="w-bg"></div>
+  <canvas class="w-snow" id="w-snow" aria-hidden="true"></canvas>
   <div class="w-top">
     <div class="w-brand">
       <div class="w-logo" data-logo="color"></div>
@@ -351,25 +392,55 @@ input[type=range]{flex:1;accent-color:#ff5a1f;height:30px}
     <button class="cb" id="c-next" aria-label="Round avanti"><span class="c"><svg class="i" viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></span><em>ROUND +</em></button>
     <button class="cb" id="c-skip" aria-label="Salta sessione"><span class="c"><svg class="i" viewBox="0 0 24 24"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg></span><em>SALTA SESS.</em></button>
   </nav>
-  <div class="w-count">
-    <div class="cring" id="w-cring">
-      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-90 100 100)"><circle class="trk" cx="100" cy="100" r="90"/><circle class="arc" id="w-carc" cx="100" cy="100" r="90"/></g></svg>
-      <div id="w-cnum">3</div>
-    </div>
-    <div id="w-cnext"></div>
-  </div>
+  <svg class="w-lights" id="w-lights" aria-hidden="true"></svg>
   <div class="w-flash" id="w-flash"></div>
 </section>
 
 <!-- FINE SESSIONE -->
 <section class="screen" id="s-finish">
   <div id="confetti"></div>
+  <!-- Party time: notte di Natale (luna, slitta con le renne, neve, prato innevato) -->
+  <div class="xsky" aria-hidden="true">
+    <div id="xflakes"></div>
+    <div class="xmoon"></div>
+    <svg class="xsleigh" viewBox="0 0 240 70">
+      <path d="M10 40 Q12 28 26 28 L60 28 Q68 28 70 38 L72 48 Q72 54 64 54 L22 54 Q12 54 10 40 Z"/>
+      <circle cx="24" cy="24" r="9"/><circle cx="44" cy="24" r="10"/><circle cx="50" cy="11" r="5.5"/>
+      <path d="M46 8 Q52 0 60 4 L55 9 Z"/><circle cx="61" cy="4" r="2"/>
+      <path d="M4 60 H70 Q82 60 84 50 M24 54 V60 M58 54 V60" fill="none" stroke-width="2.6"/>
+      <path d="M52 22 Q100 14 180 30" fill="none" stroke-width="1.2"/>
+      <ellipse cx="114" cy="32" rx="16" ry="7"/><path d="M124 28 L134 16 L139 18 L132 32 Z"/><ellipse cx="139" cy="15" rx="6" ry="3.2"/><circle cx="98" cy="29" r="2.5"/>
+      <path d="M135 12 L132 4 M133 8 L129 6 M138 12 L140 4 M139 8 L143 6 M104 36 L98 46 M108 37 L106 48 M122 36 L130 44 M125 36 L134 40" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="168" cy="32" rx="16" ry="7"/><path d="M178 28 L188 16 L193 18 L186 32 Z"/><ellipse cx="193" cy="15" rx="6" ry="3.2"/><circle cx="152" cy="29" r="2.5"/>
+      <path d="M189 12 L186 4 M187 8 L183 6 M192 12 L194 4 M193 8 L197 6 M158 36 L152 46 M162 37 L160 48 M176 36 L184 44 M179 36 L188 40" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+      <circle class="rn" cx="199" cy="15" r="2.4"/>
+      <circle cx="3" cy="50" r="1.4"/><circle cx="7" cy="43" r="1"/><circle cx="1" cy="57" r="1.2"/>
+    </svg>
+    <div class="xground"></div><div class="xground"></div>
+  </div>
   <div class="scroll">
     <div class="fin">
       <div class="fin-info">
+        <svg class="xtree" viewBox="0 0 120 160" aria-hidden="true">
+          <circle class="xg" cx="60" cy="13" r="16" fill="#ffd23a" opacity=".3"/>
+          <rect x="53" y="126" width="14" height="20" rx="2" fill="#7a4a24"/>
+          <path d="M60 62 L10 126 Q60 138 110 126 Z" fill="#17703c"/>
+          <path d="M60 36 L20 96 Q60 106 100 96 Z" fill="#1d8a49"/>
+          <path d="M60 14 L30 66 Q60 74 90 66 Z" fill="#23a356"/>
+          <path d="M37 58 Q62 70 84 54 M28 88 Q60 102 94 82 M18 118 Q60 132 104 112" stroke="#ffd23a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle class="o" cx="47" cy="50" r="4" fill="#ff3b3b"/><circle class="o" cx="72" cy="60" r="4" fill="#ffd23a" style="animation-delay:-.6s"/>
+          <circle class="o" cx="40" cy="80" r="4.5" fill="#3aa8ff" style="animation-delay:-1.2s"/><circle class="o" cx="66" cy="86" r="4.5" fill="#ff3b3b" style="animation-delay:-.3s"/>
+          <circle class="o" cx="86" cy="90" r="3.5" fill="#fff" style="animation-delay:-.9s"/><circle class="o" cx="30" cy="110" r="5" fill="#ffd23a" style="animation-delay:-1.5s"/>
+          <circle class="o" cx="54" cy="116" r="5" fill="#3aa8ff" style="animation-delay:-.45s"/><circle class="o" cx="80" cy="120" r="5" fill="#ff3b3b" style="animation-delay:-1.05s"/>
+          <circle class="o" cx="98" cy="122" r="3.5" fill="#fff" style="animation-delay:-.15s"/><circle class="o" cx="60" cy="38" r="3" fill="#fff" style="animation-delay:-1.35s"/>
+          <rect x="12" y="132" width="26" height="18" rx="2" fill="#e3262f"/><rect x="22.5" y="132" width="5" height="18" fill="#ffd23a"/><path d="M25 132 Q16 124 19 130 Q22 134 25 132 Q34 124 31 130 Q28 134 25 132" fill="#ffd23a"/>
+          <rect x="80" y="136" width="28" height="14" rx="2" fill="#3aa8ff"/><rect x="91.5" y="136" width="5" height="14" fill="#fff"/>
+          <path class="xs" d="M60 2 L62.6 9.4 L70.5 9.6 L64.3 14.4 L66.5 21.9 L60 17.5 L53.5 21.9 L55.7 14.4 L49.5 9.6 L57.4 9.4 Z" fill="#ffd23a" stroke="#fff3b0" stroke-width=".8"/>
+        </svg>
         <svg class="i trophy" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
         <div class="fin-s" id="f-sess">SESSIONE 1</div>
         <div class="fin-t" id="f-title">COMPLETATA!</div>
+        <div class="fin-x" id="f-xmas">BUON NATALE!</div>
         <div class="fin-d" id="f-desc"></div>
       </div>
       <div class="fin-btns">
@@ -437,7 +508,7 @@ $$('[data-logo]').forEach(el => el.innerHTML = logoSVG(el.dataset.logo === 'mono
 /* ================= STATO E SALVATAGGIO ================= */
 const KEY = 'giovabata.v1';
 const DEF_SESSION = { rounds: 8, cycles: 4, prep: 10, work: 20, rest: 10, recovery: 60, exercises: '' };
-const DEF = { v: 2, sessions: [DEF_SESSION, DEF_SESSION], sounds: { count: 'beep', work: 'rwhistle', rest: 'rbell', recovery: 'rbell3', end: 'fanfare' }, volume: 0.9, mixMusic: true };
+const DEF = { v: 2, sessions: [DEF_SESSION, DEF_SESSION], sounds: { count: 'beep', work: 'rwhistle', rest: 'rbell', recovery: 'rbell3', end: 'fanfare' }, volume: 0.9, mixMusic: true, party: true };
 const FIELDS = [
   ['rounds', 'ROUND', 'per ciclo', 1, 99],
   ['cycles', 'CICLI', 'per sessione', 1, 99],
@@ -467,6 +538,7 @@ function sanitize(o) {
   }
   if (typeof o.volume === 'number') st.volume = Math.min(1, Math.max(0, o.volume));
   if (typeof o.mixMusic === 'boolean') st.mixMusic = o.mixMusic;
+  if (typeof o.party === 'boolean') st.party = o.party;
   return st;
 }
 
@@ -685,6 +757,86 @@ function sample(ac, out, t, id, v = 1) {
   else c.ready.then(() => start(Math.max(t, ac.currentTime)));
 }
 
+/* suoni di Natale (Party time): carillon, campanellini della slitta, Jingle Bells */
+// nota di carillon: lamella metallica, fondamentale lunga e armoniche brevi
+function musicBox(ac, out, f, t, v) {
+  tone(ac, out, { f, t, a: 0.002, d: 1.1, v });
+  tone(ac, out, { f: f * 2, t, a: 0.002, d: 0.45, v: v * 0.3 });
+  tone(ac, out, { f: f * 3.01, t, a: 0.001, d: 0.18, v: v * 0.12 });
+}
+// un sonaglio: fruscio metallico acuto e due parziali brevi, ogni volta un po' diverso
+function jingleHit(ac, out, t, v) {
+  const n = ac.createBufferSource(); n.buffer = noise(ac);
+  const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 6500 + Math.random() * 3000; bp.Q.value = 2.5;
+  const g = envGain(ac, t, 0.001, v, 0, 0.08 + Math.random() * 0.06);
+  n.connect(bp); bp.connect(g); g.connect(out); n.start(t, Math.random() * 1.5); n.stop(t + 0.2);
+  for (const f of [5400, 8100]) tone(ac, out, { f: f * (0.96 + Math.random() * 0.08), t, a: 0.001, d: 0.07, v: v * 0.2 });
+}
+// campanellini della slitta scossi per len secondi
+function sleighBells(ac, out, t, len, v) {
+  for (let x = 0; x < len; x += 0.045 + Math.random() * 0.03) jingleHit(ac, out, t + x, v * (0.55 + 0.45 * Math.sin(Math.PI * x / len)));
+}
+const midiF = m => 440 * Math.pow(2, (m - 69) / 12);
+// glockenspiel: barretta metallica, parziali 1 · 2,76 · 5,4
+function glock(ac, out, f, t, v) {
+  tone(ac, out, { f, t, a: 0.002, d: 0.9, v });
+  tone(ac, out, { f: f * 2.76, t, a: 0.001, d: 0.25, v: v * 0.25 });
+  tone(ac, out, { f: f * 5.4, t, a: 0.001, d: 0.09, v: v * 0.1 });
+}
+// piano elettrico morbido per gli accordi
+function epiano(ac, out, f, t, v) {
+  tone(ac, out, { f, t, a: 0.004, d: 0.5, v });
+  tone(ac, out, { type: 'triangle', f: f * 2, t, a: 0.002, d: 0.18, v: v * 0.35 });
+}
+// Jingle Bells (J. L. Pierpont, 1857, di pubblico dominio), arrangiamento a festa:
+// arpa e campanellini d'introduzione, glockenspiel con seconda voce, piano "umpa", campanellini a ritmo,
+// finale con campane che suonano a festa
+function jingleBells(ac, out, t0) {
+  const beat = 60 / 232, P = { C: 72, D: 74, E: 76, F: 77, G: 79 };
+  // per ogni accordo: classi di nota, voci del piano, basso sui tempi 1 e 3 (tutto in note MIDI)
+  const CH = { C: { pc: [0, 4, 7], v: [60, 64, 67], b: [48, 43] }, F: { pc: [5, 9, 0], v: [65, 69, 72], b: [41, 48] },
+    G: { pc: [7, 11, 2, 5], v: [59, 62, 65, 67], b: [43, 50] } };
+  const bars = 'CCCCFCGC';
+  // introduzione: glissando d'arpa e campanellini scossi
+  [60, 64, 67, 72, 76, 79, 84, 88].forEach((m, k) => musicBox(ac, out, midiF(m), t0 + k * 0.07, 0.12));
+  sleighBells(ac, out, t0 + beat, 3 * beat, 0.22);
+  const s0 = t0 + 4 * beat;
+  // melodia sul glockenspiel, raddoppiata dal carillon un'ottava sopra; seconda voce = nota dell'accordo sotto la melodia
+  const melody = 'E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4';
+  let x = s0, pos = 0;
+  for (const n of melody.split(' ')) {
+    const m = P[n[0]], len = parseFloat(n.slice(1)), ch = CH[bars[Math.floor(pos / 4)]];
+    let h = m - 3; while (!ch.pc.includes(h % 12)) h--;
+    glock(ac, out, midiF(m), x, 0.27);
+    musicBox(ac, out, midiF(m + 12), x, 0.07);
+    glock(ac, out, midiF(h), x, 0.13);
+    x += len * beat; pos += len;
+  }
+  // piano "umpa": basso sui tempi 1 e 3, accordo sui tempi 2 e 4 (l'ultima battuta è il finale)
+  [...bars].forEach((c, k) => {
+    if (k === 7) return;
+    const ch = CH[c], tb = s0 + k * 4 * beat;
+    for (let q = 0; q < 4; q++) {
+      const tq = tb + q * beat;
+      if (q % 2) ch.v.forEach(m => epiano(ac, out, midiF(m), tq, 0.07));
+      else {
+        const f = midiF(ch.b[q / 2]);
+        tone(ac, out, { type: 'triangle', f, t: tq, a: 0.004, d: 0.32, v: 0.3 });
+        tone(ac, out, { f: f / 2, t: tq, a: 0.004, d: 0.3, v: 0.16 });
+      }
+    }
+  });
+  // campanellini a ottavi, più forti sui tempi 2 e 4
+  for (let k = 0; k < 56; k++) jingleHit(ac, out, s0 + k * beat / 2, k % 4 === 2 ? 0.3 : k % 2 ? 0.1 : 0.16);
+  // finale: accordo pieno, campane a festa (sol, mi, do e un do grave lungo), scintillio e campanellini
+  const end = s0 + 28 * beat;
+  [60, 64, 67, 72].forEach(m => epiano(ac, out, midiF(m), end, 0.08));
+  tone(ac, out, { type: 'triangle', f: midiF(36), t: end, a: 0.004, d: 1.2, v: 0.24 });
+  [[79, 1], [76, 2], [72, 3], [60, 4]].forEach(([m, q]) => bellStrike(ac, out, end + q * beat, midiF(m), q === 4 ? 1.4 : 0.8, q === 4 ? 0.15 : 0.11));
+  [84, 88, 91, 96].forEach((m, k) => musicBox(ac, out, midiF(m), end + k * 0.06, 0.1));
+  sleighBells(ac, out, end, 1.6, 0.17);
+}
+
 const SND = {
   rwhistle(ac, out, t) { sample(ac, out, t, 'whlong'); },
   rwhistle2(ac, out, t) { sample(ac, out, t, 'whshort'); },
@@ -730,7 +882,12 @@ const SND = {
     const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2800;
     const g = envGain(ac, t, 0.01, 0.32, 0.9, 0.06); lp.connect(g); g.connect(out);
     for (const [ty, f] of [['sawtooth', 196], ['sawtooth', 207.6], ['square', 98]]) { const o = ac.createOscillator(); o.type = ty; o.frequency.value = f; o.connect(lp); o.start(t); o.stop(t + 1.05); }
-  }
+  },
+  // Party time: si aggiungono sopra ai suoni scelti (tranne jingle, che sostituisce la fine sessione)
+  jingle(ac, out, t) { jingleBells(ac, out, t); },
+  sleigh(ac, out, t) { sleighBells(ac, out, t, 0.75, 0.3); },
+  sparkle(ac, out, t) { [2637, 3136, 3951, 5274].forEach((f, k) => musicBox(ac, out, f, t + k * 0.07, 0.11)); },
+  tinkle(ac, out, t) { musicBox(ac, out, 3136, t + 0.02, 0.13); }
 };
 const SOUND_LIST = [['none', 'Nessuno'], ['beep', 'Bip'], ['beep2', 'Doppio bip'], ['beeplong', 'Bip lungo'],
   ['rwhistle', '★ Fischio vero lungo'], ['rwhistle2', '★ Fischio vero corto'], ['rbell', '★ Campana ring vera (DING)'], ['rbell3', '★ Campana ring vera ×3'],
@@ -792,7 +949,7 @@ function show(name) {
   cur = name;
   if (name === 'home') renderHome();
   if (name !== 'workout' && name !== 'finish') keepAwake(false);
-  if (name !== 'finish') $('#confetti').innerHTML = '';
+  if (name !== 'finish') $('#confetti').innerHTML = $('#xflakes').innerHTML = '';
   if (name === 'workout') requestAnimationFrame(() => refit(true));
 }
 function go(name) {
@@ -939,6 +1096,7 @@ function renderSettings() {
   $('#vol').value = Math.round(state.volume * 100);
   $('#vol-v').textContent = Math.round(state.volume * 100) + '%';
   renderMix();
+  renderParty();
   $('#save-note').innerHTML = canStore
     ? '<b>Salvataggio automatico attivo.</b> Ogni modifica viene salvata subito su questo dispositivo: sessioni, esercizi, suoni e volume restano anche chiudendo l’app. Su iPhone usa sempre l’icona sulla schermata Home: le sue impostazioni sono separate da quelle di Safari.'
     : '<b>⚠ Questo browser non permette il salvataggio.</b> Le impostazioni valgono finché l’app resta aperta e si perdono alla chiusura. Apri GIOVABATA dal suo link (o dall’icona sulla Home) per salvarle.';
@@ -964,6 +1122,22 @@ function renderMix() {
     : 'Disattivo: il timer si sente anche col tasto silenzioso, ma su iPhone ferma la musica delle altre app.';
 }
 $('#mix').addEventListener('change', e => { state.mixMusic = e.target.checked; save(); applyAudioSession(); renderMix(); });
+
+/* ================= PARTY TIME ================= */
+// dall'8 dicembre al 6 gennaio (data del telefono) il timer si veste di Natale; fakeToday serve solo ai test
+let fakeToday = null;
+const isXmasDay = d => (d.getMonth() === 11 && d.getDate() >= 8) || (d.getMonth() === 0 && d.getDate() <= 6);
+const xmasNow = () => state.party && isXmasDay(fakeToday || new Date());
+function renderParty() {
+  $('#party').checked = state.party;
+  $('#party-note').textContent = !state.party
+    ? 'Disattivo: il timer resta sempre quello di tutti i giorni.'
+    : isXmasDay(fakeToday || new Date())
+      ? 'Attivo, ed è periodo di Natale: neve, lucine, cappellino, suoni natalizi e Jingle Bells a fine sessione.'
+      : 'Attivo: dall’8 dicembre al 6 gennaio il timer si veste di Natale, con neve, lucine, cappellino, suoni natalizi e Jingle Bells a fine sessione.';
+}
+$('#party').addEventListener('change', e => { state.party = e.target.checked; save(); renderParty(); });
+$('#b-jingle').addEventListener('click', () => { unlockAudio(); play('jingle'); });
 $('#b-reset').addEventListener('click', async () => {
   if (!await confirmBox('Ripristinare?', 'Tutte e due le sessioni, gli esercizi e i suoni torneranno ai valori iniziali.', 'RIPRISTINA')) return;
   state = sanitize(null); save(); applyAudioSession(); if (master) master.gain.value = state.volume; renderSettings(); toast('Valori iniziali ripristinati');
@@ -973,18 +1147,82 @@ $('#b-reset').addEventListener('click', async () => {
 const W = $('#s-workout');
 const el = { time: $('#w-time'), timebox: $('#w-timebox'), phase: $('#w-phase'), round: $('#w-round'), cycle: $('#w-cycle'),
   exlbl: $('#w-exlbl'), ex: $('#w-ex'), exbox: $('#w-exbox'), next: $('#w-next'), nextbox: $('#w-nextbox'),
-  arc: $('#w-arc'), timein: $('#w-timein'), cring: $('#w-cring'), carc: $('#w-carc'), cnum: $('#w-cnum'), cnext: $('#w-cnext'), flash: $('#w-flash') };
+  arc: $('#w-arc'), timein: $('#w-timein'), ring: $('#w-timebox .ring'), flash: $('#w-flash') };
 let run = null, rafId = 0, loopI = 0;
 const shown = {};
+
+/* --- Party time: neve, lucine e cappellino --- */
+// cappellino di Babbo Natale sul cronometro del logo (coordinate del logo 560×116)
+$('#s-workout .w-logo svg').insertAdjacentHTML('beforeend', `<g class="xhat" transform="translate(62 36) rotate(-14) scale(1.25) translate(-40 -68)">
+  <path d="M10 64 C16 36 38 10 72 9 C88 9 97 21 93 39 C87 29 79 26 71 30 C63 36 64 50 70 64 Z" fill="#e3262f"/>
+  <path d="M71 30 C63 36 64 50 70 64 L62 64 C60 48 62 36 71 30 Z" fill="#b8141c"/>
+  <circle cx="92" cy="42" r="9.5" fill="#fff"/>
+  <rect x="2" y="58" width="76" height="20" rx="10" fill="#fff"/>
+  <path d="M10 70 H70" stroke="#dcdce6" stroke-width="3" stroke-linecap="round"/></g>`);
+
+const snowCv = $('#w-snow');
+let flakes = [], snowT = 0, snowSc = 1, snowDpr = 1;
+function newFlake(w, h, top) {
+  const r = (0.8 + Math.random() * 2.6) * snowSc;
+  return { x: Math.random() * w, y: top ? -2 * r : Math.random() * h, r, vy: (14 + r * 9) * (0.8 + Math.random() * 0.4),
+    sw: (8 + Math.random() * 18) * snowSc, f: 0.4 + Math.random() * 0.9, ph: Math.random() * 6.28, a: 0.55 + Math.random() * 0.4 };
+}
+function sizeSnow() {
+  const w = W.clientWidth, h = W.clientHeight;
+  snowDpr = Math.min(2, window.devicePixelRatio || 1);
+  snowCv.width = Math.round(w * snowDpr); snowCv.height = Math.round(h * snowDpr);
+  snowSc = Math.max(1, Math.min(2.2, Math.min(w, h) / 420));
+  flakes = Array.from({ length: Math.round(Math.min(120, w * h / 8000)) }, () => newFlake(w, h, false));
+}
+function drawSnow(dt) {
+  const g = snowCv.getContext('2d'), w = W.clientWidth, h = W.clientHeight;
+  snowT += dt;
+  g.setTransform(snowDpr, 0, 0, snowDpr, 0, 0); g.clearRect(0, 0, w, h); g.fillStyle = '#fff';
+  for (const p of flakes) {
+    p.y += p.vy * dt;
+    if (p.y - p.r > h) Object.assign(p, newFlake(w, h, true));
+    g.globalAlpha = p.a; g.beginPath(); g.arc(p.x + Math.sin(snowT * p.f + p.ph) * p.sw, p.y, p.r, 0, 6.2832); g.fill();
+  }
+  g.globalAlpha = 1;
+}
+// filo di lucine lungo i quattro bordi: lampadine appese a metà di ogni tratto, colori che si accendono a turno
+const XCOL = ['#ff3b3b', '#ffd23a', '#2bd96b', '#3aa8ff'];
+function buildLights() {
+  const svg = $('#w-lights'), w = W.clientWidth, h = W.clientHeight;
+  if (!w || !h) return;
+  const gap = Math.max(34, Math.min(60, Math.min(w, h) / 8)), s = gap / 44, m = 2, sag = 8 * s, r1 = v => v.toFixed(1);
+  let wire = '', bulbs = '', k = 0;
+  const edge = (x0, y0, x1, y1, nx, ny) => {   // (nx, ny) = verso l'interno dello schermo
+    const n = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / gap)), ang = Math.atan2(-nx, ny) * 180 / Math.PI;
+    let d = `M${x0} ${y0}`;
+    for (let i = 0; i < n; i++) {
+      const mx = x0 + (x1 - x0) * (i + .5) / n, my = y0 + (y1 - y0) * (i + .5) / n;
+      d += ` Q${r1(mx + nx * sag * 2)} ${r1(my + ny * sag * 2)} ${r1(x0 + (x1 - x0) * (i + 1) / n)} ${r1(y0 + (y1 - y0) * (i + 1) / n)}`;
+      bulbs += `<g transform="translate(${r1(mx + nx * sag)} ${r1(my + ny * sag)}) rotate(${r1(ang)}) scale(${s.toFixed(3)})">
+        <rect x="-2.6" y="-1.5" width="5.2" height="5" rx="1.2" fill="#2d3a2d"/>
+        <g class="lb k${k % 4}"><circle cy="10" r="11" fill="url(#xg${k % 4})"/><ellipse cy="9.5" rx="4" ry="6" fill="${XCOL[k % 4]}"/><ellipse cx="-1.4" cy="7.4" rx="1.1" ry="2" fill="#fff" opacity=".7"/></g></g>`;
+      k++;
+    }
+    wire += `<path d="${d}"/>`;
+  };
+  edge(m, m, w - m, m, 0, 1); edge(w - m, m, w - m, h - m, -1, 0); edge(w - m, h - m, m, h - m, 0, -1); edge(m, h - m, m, m, 1, 0);
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.innerHTML = `<defs>${XCOL.map((c, i) => `<radialGradient id="xg${i}"><stop offset="0" stop-color="${c}" stop-opacity=".8"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs>${wire}${bulbs}`;
+}
+function setXmas(on) {
+  W.classList.toggle('xmas', on);
+  if (on) { sizeSnow(); buildLights(); }
+}
 
 function startSession(i) {
   unlockAudio();
   const s = clone(state.sessions[i]);
   const segs = buildSegs(s);
-  run = { idx: i, s, segs, i: 0, playing: true, segStart: now(), pausedAt: 0, lastSec: 0, done: false, hasEx: exList(s).length > 0 };
+  run = { idx: i, s, segs, i: 0, playing: true, segStart: now(), pausedAt: 0, lastSec: 0, done: false, hasEx: exList(s).length > 0, xmas: xmasNow() };
   for (const k in shown) delete shown[k];
   W.classList.toggle('noex', !run.hasEx);
   go('workout');
+  setXmas(run.xmas);
   keepAwake(true);
   enterSeg(true);
   updPlayUI();
@@ -995,20 +1233,20 @@ function elapsed() { return (run.playing ? now() : run.pausedAt) - run.segStart;
 function enterSeg(sound) {
   const seg = run.segs[run.i];
   run.lastSec = Math.ceil(seg.dur);
-  W.classList.remove('counting');
   W.dataset.phase = seg.type;
   el.flash.classList.remove('go'); void el.flash.offsetWidth; el.flash.classList.add('go');
   el.phase.classList.remove('anim'); void el.phase.offsetWidth; el.phase.classList.add('anim');
-  if (sound && run.playing) play(state.sounds[{ work: 'work', rest: 'rest', recovery: 'recovery' }[seg.type]]);
+  const ev = { work: 'work', rest: 'rest', recovery: 'recovery' }[seg.type];
+  if (sound && run.playing && ev) {
+    play(state.sounds[ev]);
+    if (run.xmas && state.sounds[ev] !== 'none') play(ev === 'work' ? 'sleigh' : 'sparkle');
+  }
   render();
 }
-function countdown(sec) {
+function countdown() {
   play(state.sounds.count);
-  W.classList.add('counting');
-  el.cnum.textContent = sec;
-  for (const [n, c] of [[el.cnum, 'pop'], [el.cring, 'pulse'], [el.carc, 'sweep']]) { n.classList.remove(c); void n.getBoundingClientRect(); n.classList.add(c); }
-  const nx = run.segs[run.i + 1];
-  el.cnext.textContent = nx ? '→ ' + (nx.type === 'work' ? (nx.ex || 'LAVORO') : PHASE[nx.type]) : '→ FINE';
+  if (run.xmas && state.sounds.count !== 'none') play('tinkle');
+  for (const [n, c] of [[el.time, 'cdpop'], [el.ring, 'cdflash']]) { n.classList.remove(c); void n.getBoundingClientRect(); n.classList.add(c); }
 }
 function tick() {
   if (!run || run.done) return;
@@ -1022,7 +1260,7 @@ function tick() {
     }
     if (advanced) enterSeg(true);
     const sec = Math.ceil((seg.dur * 1000 - e) / 1000 - 1e-9);
-    if (sec < run.lastSec) { run.lastSec = sec; if (sec >= 1 && sec <= 3) countdown(sec); }
+    if (sec < run.lastSec) { run.lastSec = sec; if (sec >= 1 && sec <= 3) countdown(); }
   }
   render();
 }
@@ -1081,11 +1319,22 @@ function refit() {
   }
 }
 let rzT = 0;
-window.addEventListener('resize', () => { cancelAnimationFrame(rzT); rzT = requestAnimationFrame(() => refit(true)); });
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(rzT);
+  rzT = requestAnimationFrame(() => { refit(true); if (run && run.xmas && cur === 'workout') { sizeSnow(); buildLights(); } });
+});
 
 function loop() {
   cancelAnimationFrame(rafId);
-  const f = () => { tick(); if (run && !run.done && cur === 'workout') rafId = requestAnimationFrame(f); };
+  let last = now();
+  const f = () => {
+    const t = now(); tick();
+    if (run && !run.done && cur === 'workout') {
+      if (run.xmas) drawSnow(run.playing ? Math.min(0.1, (t - last) / 1000) : 0);
+      rafId = requestAnimationFrame(f);
+    }
+    last = t;
+  };
   rafId = requestAnimationFrame(f);
   // di riserva se requestAnimationFrame viene rallentato
   if (!loopI) loopI = setInterval(() => { if (run && !run.done && cur === 'workout') tick(); }, 250);
@@ -1180,17 +1429,30 @@ document.addEventListener('keydown', e => {
 function finish(completed) {
   run.done = true; run.playing = false;
   cancelAnimationFrame(rafId);
-  W.classList.remove('counting', 'paused');
+  W.classList.remove('paused');
   const i = run.idx, o = 1 - i, s = run.s;
-  if (completed) play(state.sounds.end);
+  if (completed) play(run.xmas ? 'jingle' : state.sounds.end);
   $('#f-sess').textContent = 'SESSIONE ' + (i + 1);
   $('#f-title').textContent = completed ? 'COMPLETATA!' : 'TERMINATA';
   $('#f-desc').textContent = `${s.rounds} ROUND × ${s.cycles} CICLI · ${fmt(totalSec(s))}`;
   $('#f-other').innerHTML = `${ICON.play}AVVIA SESSIONE ${o + 1}`;
   $('#f-repeat').innerHTML = `${ICON.repeat}RIPETI SESSIONE ${i + 1}`;
+  $('#s-finish').classList.toggle('xmas', !!run.xmas);
   go('finish');
   keepAwake(true);
-  if (completed) confetti();
+  if (run.xmas) xmasNight();
+  else if (completed) confetti();
+}
+// Party time: al posto dei coriandoli, notte di Natale con stelle e neve (albero, luna e slitta sono nell'HTML)
+function xmasNight() {
+  const d = fakeToday || new Date(), R = Math.random;
+  $('#f-xmas').textContent = d.getMonth() === 11 && d.getDate() <= 26 ? 'BUON NATALE!' : 'BUONE FESTE!';
+  $('#xflakes').innerHTML =
+    Array.from({ length: 40 }, () => `<b style="left:${R() * 100}%;top:${R() * 60}%;animation-delay:${-R() * 3}s"></b>`).join('') +
+    Array.from({ length: 70 }, () => {
+      const sz = (2 + R() * 5).toFixed(1);
+      return `<i style="left:${R() * 100}%;width:${sz}px;height:${sz}px;opacity:${(0.5 + R() * 0.5).toFixed(2)};animation-duration:${7 + R() * 8}s;animation-delay:${-R() * 15}s"></i>`;
+    }).join('');
 }
 function confetti() {
   const box = $('#confetti'), cols = ['#ffd000', '#ff3d2e', '#14d96b', '#2a62ff', '#fff', '#ff2d95'];
@@ -1208,7 +1470,8 @@ renderHome();
 
 // accesso per i test automatici
 window.__gb = { get state() { return state; }, get run() { return run; }, buildSegs, totalSec, SND, SOUND_LIST,
-  startSession, tick, jump, nextRound, prevRound, togglePlay,
+  startSession, tick, jump, nextRound, prevRound, togglePlay, xmasNow,
+  setToday(d) { fakeToday = d ? new Date(d) : null; },
   ff(ms) { if (run && !run.done) { run.segStart -= ms; tick(); } } };
 })();
 </script>
