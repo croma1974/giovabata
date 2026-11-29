@@ -346,7 +346,7 @@ input[type=range]{flex:1;accent-color:#ff5a1f;height:30px}
         <div class="note" id="save-note"></div>
         <button class="btn btn-ghost" id="b-reset"><svg class="i" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>RIPRISTINA VALORI INIZIALI</button>
       </div>
-      <div class="foot">GIOVABATA · v1.9</div>
+      <div class="foot">GIOVABATA · v2.0</div>
     </div>
   </div>
 </section>
@@ -1124,9 +1124,9 @@ function renderMix() {
 $('#mix').addEventListener('change', e => { state.mixMusic = e.target.checked; save(); applyAudioSession(); renderMix(); });
 
 /* ================= PARTY TIME ================= */
-// dall'8 dicembre al 6 gennaio (data del telefono) il timer si veste di Natale; fakeToday serve solo ai test
+// dal 29 novembre al 6 gennaio (data del telefono) il timer si veste di Natale; fakeToday serve solo ai test
 let fakeToday = null;
-const isXmasDay = d => (d.getMonth() === 11 && d.getDate() >= 8) || (d.getMonth() === 0 && d.getDate() <= 6);
+const isXmasDay = d => (d.getMonth() === 10 && d.getDate() >= 29) || d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
 const xmasNow = () => state.party && isXmasDay(fakeToday || new Date());
 function renderParty() {
   $('#party').checked = state.party;
@@ -1134,7 +1134,7 @@ function renderParty() {
     ? 'Disattivo: il timer resta sempre quello di tutti i giorni.'
     : isXmasDay(fakeToday || new Date())
       ? 'Attivo, ed è periodo di Natale: neve, lucine, cappellino, suoni natalizi e Jingle Bells a fine sessione.'
-      : 'Attivo: dall’8 dicembre al 6 gennaio il timer si veste di Natale, con neve, lucine, cappellino, suoni natalizi e Jingle Bells a fine sessione.';
+      : 'Attivo: dal 29 novembre al 6 gennaio il timer si veste di Natale, con neve, lucine, cappellino, suoni natalizi e Jingle Bells a fine sessione.';
 }
 $('#party').addEventListener('change', e => { state.party = e.target.checked; save(); renderParty(); });
 $('#b-jingle').addEventListener('click', () => { unlockAudio(); play('jingle'); });
@@ -1446,7 +1446,7 @@ function finish(completed) {
 // Party time: al posto dei coriandoli, notte di Natale con stelle e neve (albero, luna e slitta sono nell'HTML)
 function xmasNight() {
   const d = fakeToday || new Date(), R = Math.random;
-  $('#f-xmas').textContent = d.getMonth() === 11 && d.getDate() <= 26 ? 'BUON NATALE!' : 'BUONE FESTE!';
+  $('#f-xmas').textContent = d.getMonth() === 10 || (d.getMonth() === 11 && d.getDate() <= 26) ? 'BUON NATALE!' : 'BUONE FESTE!';
   $('#xflakes').innerHTML =
     Array.from({ length: 40 }, () => `<b style="left:${R() * 100}%;top:${R() * 60}%;animation-delay:${-R() * 3}s"></b>`).join('') +
     Array.from({ length: 70 }, () => {
